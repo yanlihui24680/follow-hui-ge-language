@@ -66,9 +66,9 @@
 
 ## 界面预览
 
-| 单词详情 | 移动端 |
-|---|---|
-| ![单词详情](docs/images/screenshot-word-detail.png) | ![移动端](docs/images/screenshot-mobile.png) |
+| 学习页 | 单词详情 | 移动端 |
+|---|---|---|
+| ![学习页](docs/images/screenshot-study.png) | ![单词详情](docs/images/screenshot-word-detail.png) | ![移动端](docs/images/screenshot-mobile.png) |
 
 ---
 
