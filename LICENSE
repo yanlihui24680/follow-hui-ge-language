@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-词库数据（data/books/ 下由 fetch_books.sh 下载的 JSONL 文件，以及导入后的
-words 表内容）来自开源项目 KyleBing/english-vocabulary，采用 BSD-3-Clause 协议，
-版权归原作者所有。本项目源码的 MIT 许可不适用于这些数据文件。
-详见 docs/04-词库数据来源说明.md。

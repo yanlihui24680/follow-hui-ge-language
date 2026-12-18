@@ -1,0 +1,37 @@
+# NOTICE
+
+## 本项目源码
+
+MIT License —— 详见 [LICENSE](LICENSE)。
+
+## 第三方数据与资源
+
+### 词库数据
+
+本项目的词库内容**不随本仓库分发**（体积约 155MB，且来自公开上游仓库），
+由 `bash deploy/fetch_books.sh` 自行获取。
+
+| 项目 | 许可 | 链接 |
+|---|---|---|
+| KyleBing/english-vocabulary | BSD-3-Clause | https://github.com/KyleBing/english-vocabulary |
+| kajweb/dict（更早的词条整理来源） | 见其仓库 | https://github.com/kajweb/dict |
+
+BSD-3-Clause 允许自由使用、修改、再分发（包括商业用途），使用时不强制要求署名；
+本项目仍在文档中主动标注出处，属良好实践。
+
+导入后的 `words` 表内容、以及 `data/books/` 下的 JSONL 文件，**适用 BSD-3-Clause 而非本项目的 MIT**。
+
+### 语音合成
+
+| 用途 | 来源 | 许可 / 说明 |
+|---|---|---|
+| 服务端 Neural 音色合成 | [edge-tts](https://github.com/rany2/edge-tts) | MIT（封装微软 Edge 在线 TTS 接口，免费但非官方） |
+| 单词发音第三层兜底 | 有道词典 MP3 接口 | 免费非官方，仅作兜底 |
+| 浏览器系统 TTS | 各浏览器内置 | 平台提供 |
+
+### 其他
+
+- **证书**：Let's Encrypt（由 Caddy 自动申请与续期，证书本身不随仓库分发）
+- **文档截图**：`docs/images/*.png` 为本项目自身界面截图
+
+完整来源与合规说明见 [docs/04-词库数据来源说明.md](docs/04-词库数据来源说明.md)。

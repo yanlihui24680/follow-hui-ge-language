@@ -303,7 +303,7 @@ FFT 取频谱，比较倒谱形状判断变速，谱质心抬升识别噪声。
 
 - **本项目源码**：MIT License，见 [`LICENSE`](LICENSE)
 - **词库数据**：[KyleBing/english-vocabulary](https://github.com/KyleBing/english-vocabulary)（BSD-3-Clause），
-  更早的词条整理自 [kajweb/dict](https://github.com/kajweb/dict)。详见 [`docs/04-词库数据来源说明.md`](docs/04-词库数据来源说明.md)
+  更早的词条整理自 [kajweb/dict](https://github.com/kajweb/dict)。详见 [`NOTICE`](NOTICE) 与 [`docs/04-词库数据来源说明.md`](docs/04-词库数据来源说明.md)
 - **语音合成**：[edge-tts](https://github.com/rany2/edge-tts)（MIT），封装的微软 Edge 在线 TTS 接口，**免费但非官方**
 - **单词兜底发音**：[有道词典](https://dict.youdao.com/dictvoice) 的 MP3 接口，免费非官方，仅作第三层兜底
 - **HTTPS 证书**：Let's Encrypt（Caddy 自动申请与续期）

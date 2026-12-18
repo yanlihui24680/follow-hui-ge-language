@@ -36,3 +36,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+_publish.py
+_gh_token.ps1
+_gh_login_probe.mjs
