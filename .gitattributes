@@ -1,0 +1,30 @@
+# 统一换行符：Windows 检出的 CRLF 会让 Linux 上的 .sh 直接报
+# "syntax error near unexpected token"（本项目踩过这个坑）。
+# 文本文件统一以 LF 存进仓库，检出时也保持 LF。
+* text=auto
+
+*.sh    text eol=lf
+*.py    text eol=lf
+*.js    text eol=lf
+*.mjs   text eol=lf
+*.html  text eol=lf
+*.css   text eol=lf
+*.md    text eol=lf
+*.json  text eol=lf
+*.jsonl text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.txt   text eol=lf
+*.service text eol=lf
+*.tpl   text eol=lf
+
+# 二进制文件不做任何转换
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.mp3   binary
+*.db    binary
+*.woff  binary
+*.woff2 binary

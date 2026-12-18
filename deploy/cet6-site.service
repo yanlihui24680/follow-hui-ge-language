@@ -1,0 +1,17 @@
+[Unit]
+Description=跟着辉哥学外语 (Follow Hui Ge Learn Foreign Languages)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/cet6-site
+EnvironmentFile=/etc/cet6-site.env
+# 仅监听本地回环，由 Caddy 反向代理对外提供 HTTPS（IP 证书）
+ExecStart=/usr/bin/python3 /opt/cet6-site/server.py 8002
+Restart=always
+RestartSec=3
+User=root
+
+[Install]
+WantedBy=multi-user.target

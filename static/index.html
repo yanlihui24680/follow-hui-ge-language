@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<!-- iOS Safari「添加到主屏幕」：这几个 meta 缺一不可，
+     否则从主屏启动时会以 Safari 界面打开，且图标是网页截图而非站点图标。 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="跟着辉哥学外语">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%234F6EF7'/%3E%3Ctext x='90' y='124' font-size='104' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3E%E8%BE%89%3C/text%3E%3C/svg%3E">
+<title>跟着辉哥学外语 · 单词学习平台</title>
+<!-- 内联 SVG 图标：避免浏览器默认请求 /favicon.ico 产生 404 -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234F6EF7'/%3E%3Ctext x='16' y='23' font-size='19' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3E%E8%BE%89%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-theme="light">
+
+<!-- ============ 顶部导航 ============ -->
+<header id="topbar" class="hidden">
+  <div class="bar-left">
+    <div class="brand" data-act="showView" data-arg="study">
+      <span class="brand-mark">辉</span>
+      <span class="brand-text">跟着辉哥学外语</span>
+    </div>
+    <!-- 全局生词查询 -->
+    <div class="search-wrap">
+      <input id="globalSearch" type="search" placeholder="查单词 / 查中文释义，回车查看详情" autocomplete="off">
+      <div id="searchPanel" class="search-panel hidden"></div>
+    </div>
+  </div>
+  <nav class="bar-right">
+    <button class="nav-btn active" data-view="study" data-act="showView" data-arg="study">背单词</button>
+    <button class="nav-btn" data-view="book" data-act="showView" data-arg="book">生词本<span id="bookBadge" class="badge-dot hidden">0</span></button>
+    <button class="nav-btn" data-view="quiz" data-act="showView" data-arg="quiz">测验</button>
+    <button class="nav-btn" data-view="stats" data-act="showView" data-arg="stats">统计</button>
+    <button class="nav-btn" id="adminNav" data-view="admin" data-act="showView" data-arg="admin" style="display:none">管理</button>
+    <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色" data-act="toggleTheme">
+      <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+    </button>
+    <span class="user-chip" id="userChip"></span>
+    <button class="icon-btn" title="账号设置" aria-label="账号设置" data-act="openSettings">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.3 14.6a1.5 1.5 0 0 0 .3 1.65l.06.06a1.85 1.85 0 1 1-2.62 2.62l-.06-.06a1.5 1.5 0 0 0-1.65-.3 1.5 1.5 0 0 0-.91 1.37v.17a1.85 1.85 0 1 1-3.7 0v-.09a1.5 1.5 0 0 0-.98-1.37 1.5 1.5 0 0 0-1.65.3l-.06.06a1.85 1.85 0 1 1-2.62-2.62l.06-.06a1.5 1.5 0 0 0 .3-1.65 1.5 1.5 0 0 0-1.37-.91h-.17a1.85 1.85 0 1 1 0-3.7h.09a1.5 1.5 0 0 0 1.37-.98 1.5 1.5 0 0 0-.3-1.65l-.06-.06A1.85 1.85 0 1 1 8.04 2.9l.06.06a1.5 1.5 0 0 0 1.65.3h.07a1.5 1.5 0 0 0 .91-1.37V1.7a1.85 1.85 0 1 1 3.7 0v.09a1.5 1.5 0 0 0 .91 1.37 1.5 1.5 0 0 0 1.65-.3l.06-.06a1.85 1.85 0 1 1 2.62 2.62l-.06.06a1.5 1.5 0 0 0-.3 1.65v.07a1.5 1.5 0 0 0 1.37.91h.17a1.85 1.85 0 1 1 0 3.7h-.09a1.5 1.5 0 0 0-1.37.91z"/></svg>
+    </button>
+    <button class="icon-btn" title="退出登录" aria-label="退出登录" data-act="logout">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2v8.6"/><path d="M18.1 6.4a8.6 8.6 0 1 1-12.2 0"/></svg>
+    </button>
+  </nav>
+</header>
+
+<!-- ============ 登录 / 注册 ============ -->
+<div id="authView" class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">📘</div>
+    <h1>跟着辉哥学外语</h1>
+    <p class="auth-sub">音标 · 例句 · 跟读 · 生词本 · 智能复习</p>
+
+    <!-- 每日励志语：每天换一句，同一天全站一致 -->
+    <div class="daily-quote" id="dailyQuote">
+      <div class="dq-mark" aria-hidden="true">“</div>
+      <div class="dq-body">
+        <div class="dq-zh" id="dqZh">正在为你取今天的一句话…</div>
+        <div class="dq-en" id="dqEn"></div>
+      </div>
+      <div class="dq-day" id="dqDay"></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" id="tabLogin" data-act="switchAuth" data-arg="login">登录</button>
+      <button class="tab" id="tabReg" data-act="switchAuth" data-arg="reg">注册</button>
+    </div>
+    <form id="loginForm" data-act="doLogin">
+      <label>用户名</label>
+      <input type="text" id="loginUser" placeholder="请输入用户名" autocomplete="username" required>
+      <label>密码</label>
+      <input type="password" id="loginPass" placeholder="请输入密码" autocomplete="current-password" required>
+      <!-- 连续 5 次密码错误后出现 -->
+      <div class="captcha-row hidden" id="captchaRow">
+        <label>图形验证码</label>
+        <div class="captcha-line">
+          <input type="text" id="captchaInput" placeholder="输入图中字符" autocomplete="off"
+                 autocapitalize="characters" spellcheck="false" maxlength="6">
+          <button type="button" class="captcha-img" id="captchaImg" title="点击刷新验证码"
+                  data-act="refreshCaptcha" aria-label="点击刷新验证码"></button>
+        </div>
+      </div>
+      <button type="submit" class="primary-btn">登 录</button>
+      <button type="button" class="link-btn block" data-act="openForgot">忘记密码？</button>
+    </form>
+    <form id="regForm" data-act="doRegister" style="display:none">
+      <label>用户名</label>
+      <input type="text" id="regUser" placeholder="2-30个字符" autocomplete="username" required>
+      <label>密码</label>
+      <input type="password" id="regPass" placeholder="至少6位" autocomplete="new-password" required>
+      <label>确认密码</label>
+      <input type="password" id="regPass2" placeholder="再次输入密码" autocomplete="new-password" required>
+      <button type="submit" class="primary-btn">注 册</button>
+    </form>
+    <div id="authMsg" class="msg"></div>
+
+    <!-- ---------- 忘记密码（分三步） ---------- -->
+    <div id="forgotPanel" class="forgot-panel hidden">
+      <div class="forgot-head">
+        <button type="button" class="link-back" data-act="closeForgot">‹ 返回登录</button>
+        <b>找回密码</b>
+      </div>
+      <div class="forgot-steps">
+        <span class="fs-item on" id="fs1">1 账号</span>
+        <span class="fs-arrow">›</span>
+        <span class="fs-item" id="fs2">2 验证码</span>
+        <span class="fs-arrow">›</span>
+        <span class="fs-item" id="fs3">3 新密码</span>
+      </div>
+
+      <div class="fp-step" id="fpStep1">
+        <label>用户名</label>
+        <input type="text" id="fpUser" placeholder="请输入用户名" autocomplete="username">
+        <label>找回渠道</label>
+        <div class="fp-channels">
+          <button type="button" class="fp-chip active" data-act="pickChannel" data-arg="email">安全邮箱</button>
+          <button type="button" class="fp-chip" data-act="pickChannel" data-arg="phone">手机号</button>
+        </div>
+        <button type="button" class="primary-btn" data-act="sendResetCode">获取验证码</button>
+        <p class="fp-tip">验证码会发送到你已绑定的渠道；还没绑定的话，请先登录后在「账号设置」里绑定，或联系管理员协助。</p>
+      </div>
+
+      <div class="fp-step hidden" id="fpStep2">
+        <label>验证码</label>
+        <input type="text" id="fpCode" placeholder="6 位数字验证码" inputmode="numeric" maxlength="6"
+               autocomplete="one-time-code">
+        <p class="fp-target" id="fpTarget"></p>
+        <button type="button" class="primary-btn" data-act="verifyResetCode">下一步</button>
+        <button type="button" class="ghost-btn wide" data-act="sendResetCode">重新获取验证码</button>
+      </div>
+
+      <div class="fp-step hidden" id="fpStep3">
+        <label>新密码</label>
+        <input type="password" id="fpNew1" placeholder="至少6位" autocomplete="new-password">
+        <label>确认新密码</label>
+        <input type="password" id="fpNew2" placeholder="再次输入新密码" autocomplete="new-password">
+        <button type="button" class="primary-btn" data-act="confirmReset">重置密码</button>
+      </div>
+
+      <div id="fpMsg" class="msg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 主应用 ============ -->
+<div id="app" class="hidden">
+
+  <!-- ---------- 背单词 ---------- -->
+  <section id="view-study" class="view">
+    <!-- 词库选择器（学习页顶部，横向可滑动） -->
+    <div class="book-picker" id="bookPicker">
+      <div class="book-picker-head">
+        <span class="book-picker-label">📚 当前词库</span>
+        <span class="book-picker-cur" id="bookPickerCur">—</span>
+      </div>
+      <div class="book-tabs" id="bookTabs"></div>
+    </div>
+
+    <div class="study-layout">
+      <div class="study-main">
+        <div class="study-head">
+          <div>
+            <div class="study-title-row">
+              <h2 id="studyTitle">今日记忆</h2>
+              <!-- 学习计时：本次（当前打开学习页起）+ 今日累计。
+                   与标题同排，不额外占一行高度 —— 否则会把词卡往下推，
+                   卡片底部的发音按钮会被吸底的掌握度按钮条盖住。 -->
+              <div class="study-timer" id="studyTimer" title="学习计时">
+                <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.1 2.1"/></svg>
+                <span>本次 <b id="timerSession">00:00</b></span>
+                <span class="st-dot">·</span>
+                <span>今日 <b id="timerToday">00:00</b></span>
+              </div>
+            </div>
+            <p class="muted" id="studyHint">点击卡片查看释义，发音、跟读、例句一应俱全</p>
+          </div>
+          <div class="mode-tabs" id="modeTabs">
+            <button class="mode-btn active" data-mode="new" data-act="setMode" data-arg="new">新词</button>
+            <button class="mode-btn" data-mode="review" data-act="setMode" data-arg="review">复习 <i id="dueCount"></i></button>
+            <button class="mode-btn" data-mode="weak" data-act="setMode" data-arg="weak">弱词</button>
+            <button class="mode-btn" data-mode="book" data-act="setMode" data-arg="book">生词本</button>
+          </div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+        <!-- 翻回正面（背面状态下显示；DOM 在卡片之前，用 order 排到视觉下方） -->
+        <button class="flip-btn flip-back-out hidden" id="flipBtnBack" data-act="flipCard" title="返回正面">
+          <span class="flip-btn-ico">🔄</span><span class="flip-btn-txt">返回正面</span>
+        </button>
+
+        <!-- 单词卡片 -->
+        <div class="flashcard" id="flashcard">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div class="card-top">
+                <span class="card-index" id="cardIndex">#1</span>
+                <span class="state-pill" id="statePill">未学习</span>
+              </div>
+              <div class="word" id="cardWord">—</div>
+              <div class="phonetic-row">
+                <span class="phonetic" id="cardUs"></span>
+                <button class="mini-btn" id="btnUk" title="查看英式音标" data-act="togglePhonetic">英</button>
+              </div>
+              <div class="sound-row">
+                <button class="sound-btn" data-act="speakCard" data-accent="us" title="美式发音">🔊 <span>美音</span></button>
+                <button class="sound-btn" data-act="speakCard" data-accent="uk" title="英式发音">🔊 <span>英音</span></button>
+              </div>
+              <button class="flip-btn" id="flipBtnFront" data-act="flipCard" title="查看释义">
+                <span class="flip-btn-ico">🔄</span><span class="flip-btn-txt">查看释义</span>
+              </button>
+              <div class="flip-hint">点击卡片或下方按钮查看释义</div>
+            </div>
+
+            <div class="card-face card-back">
+              <div class="back-top">
+                <div>
+                  <div class="word small" id="cardWordBack">—</div>
+                  <div class="phonetic" id="cardPhoneticBack"></div>
+                </div>
+                <button class="icon-btn star-btn" id="starBtn" title="加入生词本" data-act="toggleStar">☆</button>
+              </div>
+              <div class="pos" id="cardPos"></div>
+              <div class="meaning" id="cardMeaning"></div>
+
+              <!-- 跟读区 -->
+              <div class="shadow-box">
+                <div class="shadow-head">🎤 跟读练习</div>
+                <div class="shadow-actions">
+                  <button class="shadow-btn" data-act="startRecording">开始跟读</button>
+                  <button class="shadow-btn" id="playRecBtn" disabled data-act="playRecording">▶ 回放</button>
+                  <button class="shadow-btn accent" id="scoreBtn" data-act="scorePronunciation">🎯 重新评分</button>
+                </div>
+
+                <!-- 分数显示区：录音结束后自动出分 -->
+                <div class="score-panel" id="scorePanel" data-state="idle" data-grade="" hidden>
+                  <div class="score-ring-wrap">
+                    <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
+                      <circle class="sr-track" cx="60" cy="60" r="46"></circle>
+                      <circle class="sr-bar" id="scoreRing" cx="60" cy="60" r="46"></circle>
+                    </svg>
+                    <div class="score-ring-inner">
+                      <span class="score-num" id="scoreNum">--</span>
+                      <span class="score-level" id="scoreLevel"></span>
+                    </div>
+                    <span class="score-spinner" id="scoreSpinner" style="display:none"></span>
+                  </div>
+                  <div class="score-detail">
+                    <div class="score-dims" id="scoreDims"></div>
+                  </div>
+                </div>
+
+                <div class="shadow-result" id="shadowResult">录完音会自动给出跟读得分</div>
+              </div>
+
+              <!-- 例句 -->
+              <div class="detail-block" id="exampleBlock">
+                <div class="block-title">📖 例句</div>
+                <div id="cardExamples"></div>
+              </div>
+
+              <!-- 短语搭配 -->
+              <div class="detail-block hidden" id="phraseBlock">
+                <div class="block-title">🔗 短语搭配</div>
+                <div id="cardPhrases"></div>
+              </div>
+
+              <!-- 同近义 / 同根 -->
+              <div class="detail-block hidden" id="synBlock">
+                <div class="block-title">🧩 同近义 &amp; 词形</div>
+                <div id="cardSyn"></div>
+              </div>
+
+              <div class="en-def hidden" id="cardEnDef"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 掌握度按钮 -->
+        <div class="card-actions" id="cardActions">
+          <button class="act-btn again" data-act="markWord" data-arg="0">⏭ 未掌握 <span class="kbd">3</span></button>
+          <button class="act-btn vague" data-act="markWord" data-arg="1">😕 模糊 <span class="kbd">2</span></button>
+          <button class="act-btn known" data-act="markWord" data-arg="2">✅ 认识 <span class="kbd">1</span></button>
+        </div>
+
+        <div class="study-nav">
+          <button class="nav-arrow" data-act="prevWord">← 上一个</button>
+          <span id="wordPosition" class="muted"></span>
+          <button class="nav-arrow" data-act="nextWord">下一个 →</button>
+        </div>
+      </div>
+
+      <!-- 侧栏 -->
+      <aside class="study-side">
+        <div class="goal-card">
+          <div class="goal-head"><b>今日目标</b><span id="goalText">0 / 20</span></div>
+          <div class="goal-bar"><div class="goal-fill" id="goalFill"></div></div>
+          <div class="goal-foot">
+            <span>🔥 连续 <b id="streakNum">0</b> 天</span>
+            <button class="link-btn" data-act="editGoal">设置</button>
+          </div>
+        </div>
+        <h3>学习概览</h3>
+        <div class="mini-stat"><span>词库总量</span><b id="miniTotal">—</b></div>
+        <div class="mini-stat"><span>已学习</span><b id="miniLearned">—</b></div>
+        <div class="mini-stat"><span>已认识</span><b class="green" id="miniMastered">—</b></div>
+        <div class="mini-stat"><span>待复习</span><b class="orange" id="miniDue">—</b></div>
+        <div class="mini-stat"><span>掌握率</span><b class="blue" id="miniRate">—</b></div>
+        <div class="legend">
+          <p><i class="dot g"></i>已认识：牢固掌握</p>
+          <p><i class="dot y"></i>模糊：需再复习</p>
+          <p><i class="dot r"></i>未掌握：重点记忆</p>
+        </div>
+        <div class="tip-box">
+          <b>💡 快捷键</b>
+          <p><kbd>空格</kbd> 翻卡 · <kbd>1</kbd> 认识 · <kbd>2</kbd> 模糊 · <kbd>3</kbd> 未掌握 · <kbd>←</kbd><kbd>→</kbd> 切换</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ---------- 生词本 ---------- -->
+  <section id="view-book" class="view" style="display:none">
+    <div class="page-head">
+      <div>
+        <h2>生词本</h2>
+        <p class="muted">收藏的生词可随时查询、朗读、跟读与专项复习</p>
+      </div>
+      <div class="head-actions">
+        <input id="bookSearch" class="mini-input" placeholder="在生词本中搜索" data-act="renderBook">
+        <button class="ghost-btn" data-act="exportBook">导出 TXT</button>
+        <button class="primary-btn small" data-act="studyBookMode">开始复习</button>
+      </div>
+    </div>
+    <div class="book-grid" id="bookGrid"></div>
+  </section>
+
+  <!-- ---------- 测验 ---------- -->
+  <section id="view-quiz" class="view" style="display:none">
+    <div class="page-head">
+      <div>
+        <h2>随堂测验</h2>
+        <p class="muted">听音辨义、看义拼写，巩固刚学过的词</p>
+      </div>
+      <div class="head-actions">
+        <select id="quizType" class="mini-input" data-act="newQuiz">
+          <option value="listen">听音选义</option>
+          <option value="spell">看义拼写</option>
+        </select>
+        <select id="quizScope" class="mini-input" data-act="newQuiz">
+          <option value="learned">已学过的词</option>
+          <option value="all">全部词库</option>
+          <option value="book">生词本</option>
+        </select>
+        <button class="primary-btn small" data-act="newQuiz">换一批</button>
+      </div>
+    </div>
+    <div class="quiz-wrap">
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-progress" id="quizProgress">第 1 / 10 题</div>
+        <div class="quiz-prompt" id="quizPrompt">点击下方按钮开始</div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-input-wrap hidden" id="quizInputWrap">
+          <input id="quizInput" class="mini-input big" placeholder="拼写这个单词" autocomplete="off" data-act="enterSubmitSpell">
+          <button class="primary-btn small" data-act="submitSpell">提交</button>
+        </div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <div class="quiz-actions">
+          <button class="nav-arrow" data-act="newQuiz">跳过</button>
+          <button class="primary-btn small hidden" id="quizNextBtn" data-act="nextQuiz">下一题 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 统计 ---------- -->
+  <section id="view-stats" class="view" style="display:none">
+    <div class="page-head">
+      <h2>学习统计</h2>
+      <div class="stats-book-filter" id="statsBookFilter"></div>
+    </div>
+    <div class="stat-cards">
+      <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-label">词库总量</div></div>
+      <div class="stat-card"><div class="stat-num" id="statLearned">0</div><div class="stat-label">已学习</div></div>
+      <div class="stat-card"><div class="stat-num green" id="statMastered">0</div><div class="stat-label">已认识</div></div>
+      <div class="stat-card"><div class="stat-num orange" id="statDue">0</div><div class="stat-label">待复习</div></div>
+      <div class="stat-card"><div class="stat-num blue" id="statReviews">0</div><div class="stat-label">累计复习</div></div>
+      <div class="stat-card"><div class="stat-num purple" id="statStreak">0</div><div class="stat-label">连续打卡(天)</div></div>
+    </div>
+
+    <!-- 按词库分类统计明细 -->
+    <div class="chart-card book-stats-card">
+      <h3>📚 分词库学习明细</h3>
+      <div class="book-stats-scroll">
+        <div class="book-stats-head">
+          <span>词库</span><span>掌握率</span>
+          <span class="bsr-head-nums"><i>总量</i><i>已学</i><i>已认识</i><i>待复习</i></span>
+        </div>
+        <div class="book-stats-list" id="bookStatsList"></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="chart-card">
+        <h3>近 7 日学习量</h3>
+        <div class="trend-chart" id="trendChart"></div>
+        <div class="trend-axis" id="trendAxis"></div>
+      </div>
+      <div class="chart-card">
+        <h3>掌握情况分布</h3>
+        <div class="dist-row">
+          <div class="dist-label">已认识</div>
+          <div class="dist-track"><div class="dist-fill green" id="distMastered"></div></div>
+          <div class="dist-value" id="distMasteredVal">0</div>
+        </div>
+        <div class="dist-row">
+          <div class="dist-label">模糊</div>
+          <div class="dist-track"><div class="dist-fill yellow" id="distFamiliar"></div></div>
+          <div class="dist-value" id="distFamiliarVal">0</div>
+        </div>
+        <div class="dist-row">
+          <div class="dist-label">未掌握</div>
+          <div class="dist-track"><div class="dist-fill red" id="distAgain"></div></div>
+          <div class="dist-value" id="distAgainVal">0</div>
+        </div>
+        <div class="dist-row">
+          <div class="dist-label">未学习</div>
+          <div class="dist-track"><div class="dist-fill gray" id="distNew"></div></div>
+          <div class="dist-value" id="distNewVal">0</div>
+        </div>
+        <div class="mastery-big">
+          <div class="ring" id="masteryRing"><span id="masteryText">0%</span></div>
+          <div><h3>整体掌握率</h3><p class="muted">已认识词数 / 词库总量</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h3>近 60 天打卡热力图</h3>
+      <div class="heatmap" id="heatmap"></div>
+      <p class="muted heat-legend">少<span class="hm-cell"></span><span class="hm-cell l1"></span><span class="hm-cell l2"></span><span class="hm-cell l3"></span><span class="hm-cell l4"></span>多</p>
+    </div>
+
+    <div class="danger-zone">
+      <div><b>重置学习进度</b><p class="muted" style="margin:4px 0 0">清空全部学习记录与打卡数据，此操作不可恢复。</p></div>
+      <button class="danger-btn" data-act="resetProgress">重置进度</button>
+    </div>
+  </section>
+
+  <!-- ---------- 管理后台 ---------- -->
+  <section id="view-admin" class="view" style="display:none">
+    <div class="page-head">
+      <div>
+        <h2>管理后台 · 用户学习进度</h2>
+        <p class="muted">查看每位注册用户的学习量、掌握率与具体明细</p>
+      </div>
+      <button class="ghost-btn" data-act="loadAdmin">🔄 刷新</button>
+    </div>
+    <div class="admin-summary">
+      <div class="stat-card"><div class="stat-num" id="adminUserCount">0</div><div class="stat-label">注册用户</div></div>
+      <div class="stat-card"><div class="stat-num" id="adminWordTotal">0</div><div class="stat-label">词库总量</div></div>
+      <div class="stat-card"><div class="stat-num green" id="adminTodayTotal">0</div><div class="stat-label">今日学习人次</div></div>
+    </div>
+    <div class="table-card">
+      <table id="adminTable">
+        <thead><tr>
+          <th>ID</th><th>用户名</th><th>角色</th><th>已学</th><th>已认识</th>
+          <th>待复习</th><th>生词本</th><th>今日</th><th>掌握率</th><th>最近学习</th><th>操作</th>
+        </tr></thead>
+        <tbody id="adminTableBody"></tbody>
+      </table>
+    </div>
+    <div id="adminDetail" class="detail-card" style="display:none">
+      <div class="detail-head">
+        <h3 id="detailTitle">用户学习详情</h3>
+        <button class="ghost-btn" data-act="closeDetail">关闭</button>
+      </div>
+      <div class="detail-stats" id="detailStats"></div>
+      <div class="detail-list" id="detailList"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 单词详情弹窗 ============ -->
+<div id="modal" class="modal hidden">
+  <div class="modal-mask" data-act="closeModal"></div>
+  <div class="modal-body">
+    <button class="modal-close" data-act="closeModal">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/pronun.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

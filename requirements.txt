@@ -1,0 +1,12 @@
+# 跟着辉哥学外语 —— 可选依赖
+#
+# 主程序 server.py 只用 Python 标准库，**不装任何东西也能跑**。
+# 下面这个依赖是可选的：装了才有服务端 Neural 音色语音合成；
+# 没装时前端自动回落到浏览器系统 TTS，站点其余功能不受影响。
+#
+# 安装：
+#   pip3 install -r requirements.txt
+# Ubuntu 24.04 有 PEP 668 保护，需加 --break-system-packages：
+#   pip3 install --break-system-packages -r requirements.txt
+
+edge-tts>=7.0.0
